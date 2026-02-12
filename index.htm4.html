@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Millionaire - Kuis & Trivia</title>
+    <style>
+        body { font-family: Arial; background: #001f3f; color: white; text-align: center; }
+        button { padding: 10px; margin: 10px; width: 200px; }
+    </style>
+</head>
+<body>
+
+<h2>💰 Millionaire - Kuis & Trivia</h2>
+
+<h3 id="pertanyaan"></h3>
+
+<div id="pilihan"></div>
+
+<p id="hasil"></p>
+<p>Skor: <span id="skor">0</span></p>
+
+<script>
+    const soal = [
+        {
+            pertanyaan: "Ibukota Indonesia adalah?",
+            pilihan: ["Bandung", "Jakarta", "Surabaya", "Medan"],
+            jawaban: "Jakarta"
+        },
+        {
+            pertanyaan: "2 + 2 = ?",
+            pilihan: ["3", "4", "5", "6"],
+            jawaban: "4"
+        }
+    ];
+
+    let index = 0;
+    let skor = 0;
+
+    function tampilSoal() {
+        document.getElementById("pertanyaan").innerText = soal[index].pertanyaan;
+        const divPilihan = document.getElementById("pilihan");
+        divPilihan.innerHTML = "";
+
+        soal[index].pilihan.forEach(p => {
+            const btn = document.createElement("button");
+            btn.innerText = p;
+            btn.onclick = () => cekJawab(p);
+            divPilihan.appendChild(btn);
+        });
+    }
+
+    function cekJawab(jawaban) {
+        if (jawaban === soal[index].jawaban) {
+            skor += 10;
+            document.getElementById("hasil").innerText = "✅ Benar!";
+        } else {
+            document.getElementById("hasil").innerText = "❌ Salah!";
+        }
+
+        document.getElementById("skor").innerText = skor;
+        index++;
+
+        if (index < soal.length) {
+            tampilSoal();
+        } else {
+            document.getElementById("pertanyaan").innerText = "Game Selesai!";
+            document.getElementById("pilihan").innerHTML = "";
+        }
+    }
+
+    tampilSoal();
+</script>
+
+</body>
+</html>
